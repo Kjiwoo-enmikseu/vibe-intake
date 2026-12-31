@@ -47,7 +47,7 @@ test('--format json prints the full structured result', () => {
   assert.equal(res.status, 1);
   const data = JSON.parse(res.stdout);
   assert.equal(data.tool, 'vibe-intake');
-  assert.equal(data.version, '0.1.0');
+  assert.equal(data.version, '0.1.1');
   assert.equal(data.counts.errors, 1);
   assert.equal(data.elements.length, 6);
   assert.ok(Array.isArray(data.findings));
@@ -119,5 +119,5 @@ test('-h and -V exit 0', () => {
 
   const version = run(['-V']);
   assert.equal(version.status, 0);
-  assert.equal(version.stdout.trim(), '0.1.0');
+  assert.equal(version.stdout.trim(), '0.1.1');
 });

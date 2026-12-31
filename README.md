@@ -24,7 +24,7 @@ cat my-idea.txt | npx @kjiwoo-enmikseu/vibe-intake@latest -
 Excerpt of the output:
 
 ```
-vibe-intake 0.1.0
+vibe-intake 0.1.1
 idea  examples/idea-1.txt  ·  93 字
 
 要素

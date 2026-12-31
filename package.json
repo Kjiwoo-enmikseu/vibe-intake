@@ -1,6 +1,6 @@
 {
   "name": "@kjiwoo-enmikseu/vibe-intake",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turn a fuzzy idea into a first-draft build brief: what is missing, the few questions that matter (with plain-language options), too-big scope, outside services and sensitive data. A zero-dependency CLI and Agent Skill for non-technical vibe coders.",
   "type": "module",
   "bin": {
