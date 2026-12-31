@@ -22,7 +22,7 @@ function run(args, options = {}) {
 test('file input: a clear idea exits 0 and prints the brief', () => {
   const res = run([example('idea-3.txt')]);
   assert.equal(res.status, 0);
-  assert.match(res.stdout, /vibe-intake 0\.1\.0/);
+  assert.match(res.stdout, /vibe-intake 0\.1\.1/);
   assert.match(res.stdout, /开工简报（初稿）/);
   assert.match(res.stdout, /第一版只做：第一版只做这一个动作/);
   assert.match(res.stdout, /✓ 0 errors/);
@@ -59,7 +59,7 @@ test('--format json prints the full structured result', () => {
 test('--format markdown prints tables and headings', () => {
   const res = run([example('idea-3.txt'), '-f', 'markdown']);
   assert.equal(res.status, 0);
-  assert.match(res.stdout, /^# vibe-intake 0\.1\.0/);
+  assert.match(res.stdout, /^# vibe-intake 0\.1\.1/);
   assert.match(res.stdout, /\| 要素 \| 状态 \| 文中依据 \|/);
   assert.match(res.stdout, /\| 给谁用 \| 有 \|/);
   assert.match(res.stdout, /## 开工简报（初稿）/);
