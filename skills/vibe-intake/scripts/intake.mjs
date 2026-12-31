@@ -258,7 +258,7 @@ function readIdea(input) {
 function displayPath(file) {
   const abs = path.resolve(file);
   const rel = path.relative(process.cwd(), abs);
-  return rel && !rel.startsWith('..') ? rel : abs;
+  return (rel && !rel.startsWith('..') ? rel : abs).split(path.sep).join('/');
 }
 
 export function main(argv = process.argv) {
