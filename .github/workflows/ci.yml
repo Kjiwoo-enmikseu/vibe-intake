@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['20', '22']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: npm run demo
+      - run: node bin/vibe-intake.js examples/idea-3.txt --fail-on error
+      - run: node bin/vibe-intake.js examples/idea-1.txt --json --fail-on none > report.json
+      - run: node -e "const r=require('./report.json'); if(r.questions.length>5) process.exit(1)"
+      - run: node scripts/build-docs.js
+      - run: git diff --exit-code docs/sample-report.html docs/clean-report.html

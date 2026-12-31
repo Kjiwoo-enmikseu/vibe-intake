@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>规则与简报格式 · vibe-intake</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6a6a6a; --rule:#dcd7ce; --paper:#fbf9f4; --accent:#0d6e6e; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  main { max-width:48rem; margin:0 auto; padding:4rem 1.5rem 5rem; }
+  h1 { font-family: ui-serif, "Songti SC", Georgia, serif; font-size:1.9rem; font-weight:600; margin:0 0 .6rem; }
+  h2 { font-family: ui-serif, "Songti SC", Georgia, serif; font-size:1.2rem; font-weight:600; margin:2.4rem 0 .8rem; }
+  p, li { font-size:.96rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(13,110,110,.35); }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:.88em; background:#f3efe6; padding:.1em .3em; }
+  pre { background:#f3efe6; border-left:2px solid var(--rule); padding:1rem 1.1rem; overflow-x:auto; font-size:.84rem; }
+  pre code { background:none; padding:0; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; margin:1rem 0 1.6rem; }
+  th, td { text-align:left; border-bottom:1px solid var(--rule); padding:.5rem .4rem; vertical-align:top; }
+  .back { font-size:.9rem; margin-bottom:2rem; display:block; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← vibe-intake</a>
+<h1>检查规则与简报格式</h1>
+<p>检查器只读输入文本，按固定规则给出 10 条提示；每条提示都对应一个「要问的问题」和简报里的一处 <code>【待确认】</code>。它不是评分，也不判断想法好不好。</p>
+
+<h2>六个要素</h2>
+<table>
+  <thead><tr><th>要素</th><th>看什么</th><th>缺了会怎样</th></tr></thead>
+  <tbody>
+    <tr><td>给谁用</td><td>具体的人群称呼，或「我自己用」</td><td>VI01，阻断简报</td></tr>
+    <tr><td>解决什么麻烦</td><td>问题、痛点、不方便的描述</td><td>简报里标「待确认」，不单独报错</td></tr>
+    <tr><td>打开后做什么</td><td>上传、填写、生成、搜索、发布、记录……等动作词</td><td>VI02</td></tr>
+    <tr><td>第一版的边界</td><td>「第一版 / 只做 / 先不做 / 暂时不」</td><td>VI04</td></tr>
+    <tr><td>怎么算成功</td><td>一件能观察到的事（自己每周用、10 个朋友用、有人付费）</td><td>VI05</td></tr>
+    <tr><td>内容从哪来</td><td>手动、表格、用户输入、抓取、AI 生成</td><td>VI06（提到 AI/自动时）</td></tr>
+  </tbody>
+</table>
+<p>否定句里的内容不算数：「先不做登录、支付和推送」不会被当成需要登录、支付和推送，也不会算进动作词。</p>
+
+<h2>十条规则</h2>
+<table>
+  <thead><tr><th>编号</th><th>级别</th><th>触发条件</th><th>修法（对用户说的话）</th></tr></thead>
+  <tbody>
+    <tr><td>VI01</td><td>错误</td><td>没有出现任何具体的使用者</td><td>补一句最常使用它的人是谁；只给自己用就写「我自己用」</td></tr>
+    <tr><td>VI02</td><td>警告</td><td>没有任何动作词</td><td>用「打开 → 做什么 → 得到什么」写一句话</td></tr>
+    <tr><td>VI03</td><td>错误</td><td>「像 XX 一样」加上范围词/热词/三项以上外部服务；或同时出现两个以上范围词或热词</td><td>只留一条主线，其余全部写进「第一版先不做」</td></tr>
+    <tr><td>VI04</td><td>警告</td><td>没有「只做 / 先不做 / 第一版」之类的边界</td><td>写 3 条「第一版先不做」</td></tr>
+    <tr><td>VI05</td><td>警告</td><td>没有成功标准</td><td>用一件能观察到的事写成功</td></tr>
+    <tr><td>VI06</td><td>警告</td><td>提到 AI / 自动匹配等，但没说内容从哪来</td><td>写清来源：自己准备、用户输入、抓取、AI 生成</td></tr>
+    <tr><td>VI07</td><td>警告</td><td>出现支付、登录、短信、AI、通知、直播、存储、地图、抓取、上架中的任意一项</td><td>逐项问「第一版能不能先用手工或免费办法代替」</td></tr>
+    <tr><td>VI08</td><td>错误</td><td>出现医疗、金融、未成年人、身份证/人脸、版权内容</td><td>先查清规定；第一版尽量不收集、不保存</td></tr>
+    <tr><td>VI09</td><td>提示</td><td>出现好看、智能、自动、很多、平台、一站式等模糊词</td><td>换成一个能看见的标准</td></tr>
+    <tr><td>VI10</td><td>警告</td><td>出现「像 XX 一样 / 对标 XX」</td><td>只借它最核心的一个动作，不抄界面、名称和内容</td></tr>
+  </tbody>
+</table>
+
+<h2>要问的问题</h2>
+<p>按重要程度挑最多 5 个，一次问完：给谁用 → 第一版做哪一件事 → 打开后做什么 → 怎么算成功 → 内容从哪来 → 先不做什么 → 外部服务能不能先省掉 → 敏感信息真的需要收吗。每个问题给 2–4 个白话选项和一个「还没想好」。关键要素都齐全时，只留一个确认问题：「哪一条最可能被 AI 猜错？」完整问法与选项见 <a href="https://github.com/Kjiwoo-enmikseu/vibe-intake/blob/main/skills/vibe-intake/references/question-bank.md">question-bank.md</a>。</p>
+
+<h2>开工简报格式</h2>
+<pre><code>开工简报 · &lt;临时名字&gt;
+
+一句话：给&lt;谁&gt;用的一个&lt;什么&gt;，解决&lt;什么麻烦&gt;。
+给谁用：
+打开后第一件事：
+第一版只做：
+第一版先不做：
+怎么算成功：
+需要你准备：
+假设：
+还没定的：</code></pre>
+<p>没确认的地方写 <code>【待确认：…】</code>；「假设」最多 3 条，「还没定的」最多 3 条；一页以内。</p>
+
+<h2>命令与退出码</h2>
+<pre><code>vibe-intake &lt;想法文件 | 想法原文 | -&gt; [选项]
+
+  -f, --format terminal|markdown|json   输出格式
+  --json                                等同于 --format json
+  -o, --output &lt;file&gt;                   写入文件
+  --max-questions &lt;n&gt;                   最多问几个问题（默认 5）
+  --fail-on error|warning|info|none     达到该级别时退出码 1（默认 error）
+  --no-color
+  -h, --help / -V, --version</code></pre>
+<table>
+  <thead><tr><th>退出码</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>完成；或没有达到 <code>--fail-on</code> 级别的问题</td></tr>
+    <tr><td>1</td><td>有问题达到 <code>--fail-on</code> 级别</td></tr>
+    <tr><td>2</td><td>用法或输入错误（未知选项、文件不存在、空输入）</td></tr>
+  </tbody>
+</table>
+</main>
+</body>
+</html>

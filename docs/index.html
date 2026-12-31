@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vibe-intake</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6a6a6a; --rule:#dcd7ce; --paper:#fbf9f4; --accent:#0d6e6e; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  main { max-width:44rem; margin:0 auto; padding:5rem 1.5rem 5rem; }
+  h1 { font-family: ui-serif, "Songti SC", Georgia, serif; font-size:2.2rem; font-weight:600; margin:0 0 .4rem; }
+  h2 { font-family: ui-serif, "Songti SC", Georgia, serif; font-size:1.15rem; font-weight:600; margin:2.4rem 0 .8rem; }
+  p { margin:0 0 1.2rem; }
+  .muted { color:var(--muted); font-size:.94rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(13,110,110,.35); }
+  a:hover { border-bottom-color:var(--accent); }
+  ul { list-style:none; padding:0; margin:2.4rem 0 2.4rem; }
+  li { border-top:1px solid var(--rule); padding:.9rem 0; display:flex; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
+  li:last-child { border-bottom:1px solid var(--rule); }
+  li span { color:var(--muted); font-size:.9rem; }
+  pre { background:#f3efe6; border-left:2px solid var(--rule); padding:1rem 1.1rem; overflow-x:auto; font-size:.84rem; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  blockquote { margin:1.4rem 0; padding:.2rem 1rem; border-left:2px solid var(--accent); color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>vibe-intake</h1>
+  <p>只有想法、说不清楚、不懂技术——从这一步开始理。很多人用 AI 写东西时卡住，不是因为不会写代码，而是因为脑子里只有一团"我想做点什么"：里面可能混着三个人群、五个功能，还有一个"像某某一样"。这时候直接让 AI 开工，它会把每句随口一提都当成需求做进去。</p>
+  <p><code>vibe-intake</code> 是一个 AI 助手的 Skill，外加一个零依赖的只读检查器。它不替你决定做不做、收不收费，只负责四件事：<b>听完、复述、问 3–5 个能回答的问题、裁出一页开工简报</b>。问题都带白话选项，不懂技术也能答；没确认的地方明确写成 <code>【待确认】</code>，不让 AI 悄悄脑补。</p>
+  <ul>
+    <li><a href="./sample-report.html">样例：一段杂乱的想法</a> <span>1 个错误 · 5 个警告 · 5 个问题 · 简报初稿</span></li>
+    <li><a href="./clean-report.html">样例：已经足够清楚的想法</a> <span>0 错误 0 警告，只剩一个确认问题</span></li>
+    <li><a href="./rules.html">检查规则与简报格式</a> <span>VI01–VI10 · 六个要素 · 退出码</span></li>
+    <li><a href="https://github.com/Kjiwoo-enmikseu/vibe-intake">源码与文档</a> <span>MIT</span></li>
+  </ul>
+  <p class="muted">装进你的 AI 助手（Claude Code、Codex、Cursor 等支持 Agent Skills 的工具）：</p>
+  <pre><code>npx skills add Kjiwoo-enmikseu/vibe-intake</code></pre>
+  <p class="muted">或者不装技能，直接让检查器读一段原话（可给文件、给一句话，或从标准输入读）：</p>
+  <pre><code>npx @kjiwoo-enmikseu/vibe-intake@latest 我想做一个给小区宝妈用的闲置玩具交换 App，像闲鱼那样
+cat my-idea.txt | npx @kjiwoo-enmikseu/vibe-intake@latest -</code></pre>
+  <h2>为什么是这一步</h2>
+  <blockquote>会来的人往往不是不会写代码，而是不知道自己到底要做什么。</blockquote>
+  <p>现有的工具大多从「已经能写出一份 PRD / 规格」开始：Spec Kit 这类流程工具假设你知道要给谁用、要做什么；提示词模板需要你先填满栏目；入门教程告诉你先学什么，却不会替你把这一团话理成能开工的东西。这一段的空位是：<b>把口语里没说清的部分问出来，并且让不懂技术的人答得上来。</b></p>
+  <p>做法上有三条刻意的选择：</p>
+  <p><b>用选项代替填空。</b>问「第一版先做到哪一步」，比问「你的 MVP 范围是什么」有用；每题给 2–4 个选项，其中一个总是「还没想好」。</p>
+  <p><b>先标猜测，再往下走。</b>复述时把 AI 补上的部分写进「我的猜测（请纠正）」，最多 3 条，让用户能一眼看出哪里被理解错了。</p>
+  <p><b>把第一版裁到一条主线。</b>「输入 → 处理 → 得到结果」能走通就算完成；先不做至少 3 条；支付、登录、短信、AI、直播、上架每多接一项，就点名一项代价。</p>
+  <h2>接上账号里的其他工具</h2>
+  <p>它只负责「从模糊想法到一页简报」。简报确认之后：把简报变成可验收的规格、分阶段任务和提示词，可以走 <a href="https://github.com/Kjiwoo-enmikseu/unwish">unwish</a>；开始让 AI 写代码后，每做完一件让对方在浏览器里看一眼；交付或发布前用 <a href="https://kjiwoo-enmikseu.github.io/agent-guard/">agent-guard</a> 体检；装新技能前用 <a href="https://kjiwoo-enmikseu.github.io/skill-cost/">skill-cost</a> 算成本。</p>
+  <h2>它不会做什么</h2>
+  <p>不联网、不调用模型、不执行任何代码；不保证技术可行、不报确定的价格和工期；不替用户决定定价、合规、做不做；用户没确认简报之前不写代码、不建仓库、不装依赖。碰到医疗、金融、未成年人、身份证/人脸、版权内容，只提醒"开工前先查清规定"，不说"没事"或"肯定合规"。</p>
+</main>
+</body>
+</html>

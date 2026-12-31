@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样例：一段杂乱的想法 · vibe-intake</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6a6a6a; --rule:#dcd7ce; --paper:#fbf9f4; --accent:#0d6e6e; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  main { max-width:48rem; margin:0 auto; padding:4rem 1.5rem 5rem; }
+  h1 { font-family: ui-serif, "Songti SC", Georgia, serif; font-size:1.9rem; font-weight:600; margin:0 0 .6rem; }
+  p { font-size:.96rem; margin:0 0 1.2rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(13,110,110,.35); }
+  pre { background:#f3efe6; border-left:2px solid var(--rule); padding:1.1rem 1.2rem; overflow-x:auto; font-size:.82rem; line-height:1.55; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  .note { border-left:2px solid var(--accent); padding:.4rem 1rem; color:var(--muted); font-size:.92rem; margin:1.2rem 0; }
+</style>
+</head>
+<body>
+<main>
+<a class="muted" href="./">← vibe-intake</a>
+<h1>样例：一段杂乱的想法</h1>
+<p class="muted">输入（<code>examples/idea-1.txt</code>）：</p>
+<pre><code>我想做一个给小区宝妈用的东西，就是大家平时团购或者闲置玩具交换，感觉微信群太乱了，每次都要翻半天聊天记录。想做个 App，最好能自动匹配，还能支付，以后加直播，像闲鱼那样，应该能赚点钱。</code></pre>
+<p>同一段话，规则检查先指出缺什么、哪里太大，再把要问的问题和一份带 <code>【待确认】</code> 的简报初稿摆出来。它不是结论——只是让接下来的对话有地方落脚。</p>
+<pre><code>vibe-intake 0.1.0
+idea  examples/idea-1.txt  ·  93 字
+
+要素
+  ✓ 给谁用        给小区宝妈用
+  ✓ 解决什么麻烦  太乱
+  ✓ 打开后做什么  交换、聊天、记录、匹配、支付
+  ✗ 第一版的边界  没写
+  ✗ 怎么算成功    没写
+  ✗ 内容从哪来    没写
+
+发现
+  ✖ error   VI03 范围太大
+    同时出现了这些信号：像「闲鱼」一样、「大家」、「自动匹配」、「直播」。第一版把它们都做完，通常是做不完，或者做出来没人用。
+    修法：只留一条主线：一个动作从头走到尾；其余全部写进「第一版先不做」。
+  ▲ warning VI04 没写第一版不做什么
+    没有看到「只做 / 先不做 / 第一版」之类的边界。没有边界时，AI 会默认把提到的东西都做进去。
+    修法：写 3 条「第一版先不做」，例如：不做登录、不做支付、不做 App（先做网页）。
+  ▲ warning VI05 没写怎么算成功
+    没有说做成什么样算成。没有标准时，做完了也不知道该不该继续改。
+    修法：用一件能观察到的事写成功，例如「我自己每周至少用 1 次」「10 个朋友愿意用」；不要写「好用」「很多人用」。
+  ▲ warning VI06 没写内容从哪来
+    提到了 AI 或自动处理，但没说内容、数据或结果从哪里来。这一块通常决定成本和效果。
+    修法：写清来源：你自己提前准备（表格/文档）、用户自己输入、从别的网站抓，还是让 AI 现场生成。
+  ▲ warning VI07 要接的外部服务不少
+    提到 4 项：支付/收款、AI/大模型、直播/音视频、小程序/App 上架。这些通常要注册账号、花钱或等审核，第一版不一定都要。
+    修法：逐项问自己「第一版能不能先用手工或免费办法代替」，能替代的先不接，把必须的留到简报的「需要你准备」里。
+  ▲ warning VI10 想对标成熟产品
+    提到「像闲鱼那样」。照着成熟产品做，功能很容易越加越多，还可能有界面、商标或数据方面的麻烦。
+    修法：只借它最核心的一个动作，第一版用最简单的方式做；不要抄名称、图标、界面和内容。
+  ℹ info    VI09 有些词太模糊
+    这些词每个人理解都不一样：自动。AI 会按最常见的理解去做，结果容易不对。
+    修法：换成一个能看见的标准，例如把「好看」换成「首屏只有标题和一个按钮」，把「自动」换成「点一下之后自动填好日期和金额」。
+
+要问的问题（5 个，一次问完）
+  1. 你提到想做得像「闲鱼」。第一版先只借它最核心的哪一个动作？
+     A. 只借「闲鱼」最核心的一个动作（发布/搜索/下单这类，选一个）
+     B. 先不学它，只做一个更简单的表单或页面
+     C. 还没想好，帮我选一个最简单、一天能跑通的
+     为什么问：范围不定下来，AI 会把提到的东西都往里加，最后哪一件都不完整。
+  2. 做到什么程度，你会觉得这东西成了？
+     A. 我自己每周都会用它
+     B. 有 10 个朋友或同行愿意用
+     C. 有人愿意为它付钱
+     D. 还没想过
+     为什么问：没有成功标准，做完也不知道该继续改还是停。
+  3. 里面的内容、数据或结果，从哪里来？
+     A. 我自己提前准备好（表格、文档、素材）
+     B. 用的人自己输入或上传
+     C. 从别的网站抓
+     D. 让 AI 现场生成
+     为什么问：这一块决定成本、效果，以及第一版能不能两天做完。
+  4. 第一版明确先不做哪 3 件事？
+     A. 不做登录和账号
+     B. 不做支付和收费
+     C. 不做后台管理
+     D. 不做推荐、自动匹配或 AI
+     E. 先不做手机 App，只做网页
+     F. 让 AI 帮我选 3 条最该推迟的
+     为什么问：把「不做什么」写下来，AI 才不会顺手把登录、支付、后台都加上。
+  5. 你提到需要 支付/收款、AI/大模型、直播/音视频、小程序/App 上架。第一版能不能先用人工或免费办法代替？
+     A. 都能先用人工或免费办法代替
+     B. 有一两个必须有，我来说明是哪个
+     C. 都必须有，先按这个算成本
+     为什么问：每多接一个外部服务，就多一次注册、审核或花钱，第一版容易被卡在这里。
+
+开工简报（初稿）
+  一句话：给小区宝妈用的一个小工具，解决「太乱」这类麻烦。
+  给谁用：给小区宝妈用
+  打开后第一件事：交换 / 聊天 / 记录 / 匹配 / 支付（改写成一句「做什么 → 得到什么」）
+  第一版只做：【待确认：挑一条主线，一个动作从头走到尾】
+  第一版先不做：提到的外部服务：支付/收款、AI/大模型、直播/音视频、小程序/App 上架（除非必须，先不接）
+  怎么算成功：【待确认：一件能观察到的事】
+  需要你准备：收款渠道或商户号（可能需营业执照）；大模型调用账号（按量付费）；音视频云服务（按流量计费）；小程序/App 开发者账号（可能需备案与审核）
+  还没定的：第一版做到哪一步、怎么算成功、内容从哪来、第一版先不做什么、外部服务能不能先省掉
+
+✖ 1 error  ▲ 5 warnings  ℹ 1 info</code></pre>
+</main>
+</body>
+</html>

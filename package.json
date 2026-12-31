@@ -1,0 +1,44 @@
+{
+  "name": "@kjiwoo-enmikseu/vibe-intake",
+  "version": "0.1.0",
+  "description": "Turn a fuzzy idea into a first-draft build brief: what is missing, the few questions that matter (with plain-language options), too-big scope, outside services and sensitive data. A zero-dependency CLI and Agent Skill for non-technical vibe coders.",
+  "type": "module",
+  "bin": {
+    "vibe-intake": "bin/vibe-intake.js"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo.js",
+    "docs": "node scripts/build-docs.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-skills",
+    "skill.md",
+    "vibe-coding",
+    "idea",
+    "product-brief",
+    "requirements",
+    "non-technical",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kjiwoo-enmikseu/vibe-intake.git"
+  },
+  "homepage": "https://kjiwoo-enmikseu.github.io/vibe-intake/"
+}

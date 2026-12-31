@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样例：一个已经足够清楚的想法 · vibe-intake</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6a6a6a; --rule:#dcd7ce; --paper:#fbf9f4; --accent:#0d6e6e; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  main { max-width:48rem; margin:0 auto; padding:4rem 1.5rem 5rem; }
+  h1 { font-family: ui-serif, "Songti SC", Georgia, serif; font-size:1.9rem; font-weight:600; margin:0 0 .6rem; }
+  p { font-size:.96rem; margin:0 0 1.2rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(13,110,110,.35); }
+  pre { background:#f3efe6; border-left:2px solid var(--rule); padding:1.1rem 1.2rem; overflow-x:auto; font-size:.82rem; line-height:1.55; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  .note { border-left:2px solid var(--accent); padding:.4rem 1rem; color:var(--muted); font-size:.92rem; margin:1.2rem 0; }
+</style>
+</head>
+<body>
+<main>
+<a class="muted" href="./">← vibe-intake</a>
+<h1>样例：一个已经足够清楚的想法</h1>
+<p class="muted">输入（<code>examples/idea-3.txt</code>）：</p>
+<pre><code>我是做装修的，想做一个网页工具：业主上传户型图，我手动填报价和工期，生成一个可以转发的报价单页面。第一版只做这一个动作，先不做登录、支付和后台。我自己每周能用上就算成功。客户资料就是我自己在表格里维护的。我平时最头疼的是每次都要重新排版报价单，改一个数字就要重发一遍。</code></pre>
+<p>关键要素都写到了：给谁用、打开做什么、第一版只做和不做什么、怎么算成功、内容从哪来。检查结果 0 错误 0 警告，只剩一个确认问题：哪一条最可能被 AI 猜错。</p>
+<pre><code>vibe-intake 0.1.0
+idea  examples/idea-3.txt  ·  134 字
+
+要素
+  ✓ 给谁用        业主
+  ✓ 解决什么麻烦  头疼
+  ✓ 打开后做什么  上传、报价、生成、排版
+  ✓ 第一版的边界  第一版只做这一个动作
+  ✓ 怎么算成功    我自己每周能用
+  ✓ 内容从哪来    手动
+
+要问的问题（1 个，一次问完）
+  1. 关键要素都写到了。开工前最后确认一句：下面这些理解里，哪一条最可能被 AI 猜错？
+     A. 给谁用（我指的是这一类人）
+     B. 打开后第一件事（我只要那一个动作）
+     C. 第一版不做什么（这几件先别做）
+     D. 都差不多，可以按这个开工
+     为什么问：把最容易被猜错的地方先写在前面，能少返工一轮。
+
+开工简报（初稿）
+  一句话：给业主用的一个小工具，解决「头疼」这类麻烦。
+  给谁用：业主
+  打开后第一件事：上传 / 报价 / 生成 / 排版（改写成一句「做什么 → 得到什么」）
+  第一版只做：第一版只做这一个动作
+  第一版先不做：先不做登录、支付和后台
+  怎么算成功：我自己每周能用
+  需要你准备：暂时看不出需要额外账号、资质或费用
+  还没定的：确认假设
+
+✓ 0 errors  ▲ 0 warnings  ℹ 0 info</code></pre>
+</main>
+</body>
+</html>
