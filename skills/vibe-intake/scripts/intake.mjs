@@ -56,14 +56,18 @@ export function parseArgs(argv) {
     else if (a.startsWith('--format=')) out.format = a.slice(9);
     else if (a === '-o' || a === '--output') out.output = argv[++i];
     else if (a === '--fail-on') out.failOn = argv[++i];
-    else if (a === '--max-questions') out.maxQuestions = Number(argv[++i]);
+    else if (a === '--max-questions') {
+      const v = argv[++i];
+      if (v === undefined) out.error = '--max-questions 缺少值';
+      else out.maxQuestions = Number(v);
+    }
     else if (a.startsWith('-') && a !== '-') out.error = `未知选项: ${a}`;
     else if (out.input === null) out.input = a;
     else out.error = `多余的参数: ${a}`;
   }
-  if (!['terminal', 'markdown', 'json'].includes(out.format)) out.error = `未知格式: ${out.format}`;
-  if (!['error', 'warning', 'info', 'none'].includes(out.failOn)) out.error = `未知 --fail-on 级别: ${out.failOn}`;
-  if (!Number.isInteger(out.maxQuestions) || out.maxQuestions < 0 || out.maxQuestions > 20) out.error = `--max-questions 需要 0 到 20 的整数`;
+  if (!out.error && !['terminal', 'markdown', 'json'].includes(out.format)) out.error = `未知格式: ${out.format}`;
+  if (!out.error && !['error', 'warning', 'info', 'none'].includes(out.failOn)) out.error = `未知 --fail-on 级别: ${out.failOn}`;
+  if (!out.error && (!Number.isInteger(out.maxQuestions) || out.maxQuestions < 0 || out.maxQuestions > 20)) out.error = `--max-questions 需要 0 到 20 的整数`;
   return out;
 }
 

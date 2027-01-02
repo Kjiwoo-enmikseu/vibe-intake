@@ -24,7 +24,7 @@ cat my-idea.txt | npx @kjiwoo-enmikseu/vibe-intake@latest -
 Excerpt of the output:
 
 ```
-vibe-intake 0.1.1
+vibe-intake 0.1.2
 idea  examples/idea-1.txt  ·  93 字
 
 要素
@@ -154,7 +154,7 @@ docs/                          static pages (GitHub Pages)
 ## Development
 
 ```sh
-npm test        # 21 tests
+npm test        # 22 tests
 npm run demo    # output for the three examples
 npm run docs    # regenerate sample pages
 ```

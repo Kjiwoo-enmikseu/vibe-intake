@@ -10,7 +10,7 @@
  */
 
 export const TOOL = 'vibe-intake';
-export const VERSION = '0.1.1';
+export const VERSION = '0.1.2';
 
 export const SEVERITY_ORDER = { info: 1, warning: 2, error: 3 };
 

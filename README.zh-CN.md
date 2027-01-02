@@ -24,7 +24,7 @@ cat my-idea.txt | npx @kjiwoo-enmikseu/vibe-intake@latest -
 检查器输出（节选）：
 
 ```
-vibe-intake 0.1.1
+vibe-intake 0.1.2
 idea  examples/idea-1.txt  ·  93 字
 
 要素

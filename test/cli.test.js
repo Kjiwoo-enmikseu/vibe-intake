@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from '../skills/vibe-intake/scripts/intake.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..');
@@ -22,7 +23,7 @@ function run(args, options = {}) {
 test('file input: a clear idea exits 0 and prints the brief', () => {
   const res = run([example('idea-3.txt')]);
   assert.equal(res.status, 0);
-  assert.match(res.stdout, /vibe-intake 0\.1\.1/);
+  assert.match(res.stdout, /vibe-intake 0\.1\.2/);
   assert.match(res.stdout, /开工简报（初稿）/);
   assert.match(res.stdout, /第一版只做：第一版只做这一个动作/);
   assert.match(res.stdout, /✓ 0 errors/);
@@ -47,7 +48,7 @@ test('--format json prints the full structured result', () => {
   assert.equal(res.status, 1);
   const data = JSON.parse(res.stdout);
   assert.equal(data.tool, 'vibe-intake');
-  assert.equal(data.version, '0.1.1');
+  assert.equal(data.version, '0.1.2');
   assert.equal(data.counts.errors, 1);
   assert.equal(data.elements.length, 6);
   assert.ok(Array.isArray(data.findings));
@@ -59,7 +60,7 @@ test('--format json prints the full structured result', () => {
 test('--format markdown prints tables and headings', () => {
   const res = run([example('idea-3.txt'), '-f', 'markdown']);
   assert.equal(res.status, 0);
-  assert.match(res.stdout, /^# vibe-intake 0\.1\.1/);
+  assert.match(res.stdout, /^# vibe-intake 0\.1\.2/);
   assert.match(res.stdout, /\| 要素 \| 状态 \| 文中依据 \|/);
   assert.match(res.stdout, /\| 给谁用 \| 有 \|/);
   assert.match(res.stdout, /## 开工简报（初稿）/);
@@ -119,5 +120,12 @@ test('-h and -V exit 0', () => {
 
   const version = run(['-V']);
   assert.equal(version.status, 0);
-  assert.equal(version.stdout.trim(), '0.1.1');
+  assert.equal(version.stdout.trim(), '0.1.2');
+});
+
+test('parseArgs keeps the first error and reports missing --max-questions value', () => {
+  const a = parseArgs(['node', 'vibe-intake', '--bogus', '--fail-on', 'none']);
+  assert.match(a.error, /未知选项/);
+  const b = parseArgs(['node', 'vibe-intake', '--max-questions']);
+  assert.match(b.error, /缺少值/);
 });
